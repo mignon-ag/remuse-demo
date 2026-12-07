@@ -309,32 +309,124 @@
 
     .upload-bar-text strong { color: var(--dark-ink); font-weight: 600; }
 
+    /* 瀑布流画廊：保留作品原始比例，绝不裁切画面 */
     .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
+      columns: 4;
+      column-gap: 26px;
     }
 
     .poster-item {
-      display: flex;
-      flex-direction: column;
+      display: block;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 26px;
     }
 
     .poster-frame {
       position: relative;
-      aspect-ratio: 3 / 4;
       background: #18181B;
       border: 1px solid var(--dark-line);
       overflow: hidden;
       cursor: pointer;
+      line-height: 0;
     }
 
     .poster-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
     }
+
+    /* 分类筛选栏 */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      padding: 9px 16px;
+      color: var(--dark-muted);
+      border: 1px solid var(--dark-line);
+      background: transparent;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn .cnt {
+      font-size: 0.66rem;
+      opacity: 0.6;
+    }
+
+    .filter-btn:hover {
+      color: var(--dark-ink);
+      border-color: var(--dark-muted);
+    }
+
+    .filter-btn.active {
+      color: var(--dark-bg);
+      background: var(--dark-ink);
+      border-color: var(--dark-ink);
+    }
+
+    .filter-btn.active .cnt { opacity: 0.55; }
+
+    .gallery-count {
+      margin-top: 32px;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--dark-muted);
+      text-transform: uppercase;
+    }
+
+    /* 悬停遮罩：编号 + VIEW */
+    .poster-hover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      background: linear-gradient(to bottom, rgba(10,10,11,0.5), rgba(10,10,11,0) 40%, rgba(10,10,11,0) 60%, rgba(10,10,11,0.72));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .poster-item:hover .poster-hover { opacity: 1; }
+
+    .poster-hover-code {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .poster-hover-view {
+      align-self: flex-end;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255,255,255,0.6);
+      padding-bottom: 2px;
+    }
+
+    /* 首图跨两列做视觉锚点 */
+    /* 首图作为视觉锚点：标题加重 */
+    .poster-item.is-feature .poster-title { font-size: 1.04rem; }
+
+    .poster-item.is-feature .poster-frame { border-color: var(--dark-muted); }
 
     .poster-item:hover .poster-frame img {
       transform: scale(1.03);
@@ -967,7 +1059,7 @@
        9. 响应式适配 (Responsive)
        ========================================================================== */
     @media (max-width: 1080px) {
-      .poster-grid { grid-template-columns: repeat(2, 1fr); }
+      .poster-grid { columns: 3; column-gap: 22px; }
       .seo-workspace, .split-grid, .hero-top, .lightbox-inner { grid-template-columns: minmax(0, 1fr); }
       .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
       .lightbox-img-wrap { border-right: none; border-bottom: 1px solid var(--dark-line); }
@@ -1015,7 +1107,11 @@
       .meta-val { font-size: 0.78rem; line-height: 1.5; }
 
       /* 海报展厅 */
-      .poster-grid { grid-template-columns: 1fr; gap: 32px; }
+      .poster-grid { columns: 2; column-gap: 16px; }
+      .poster-item { margin-bottom: 16px; }
+      .gallery-filters { gap: 8px; margin-bottom: 24px; padding-bottom: 16px; }
+      .filter-btn { padding: 8px 12px; font-size: 0.68rem; }
+      .gallery-count { margin-top: 22px; font-size: 0.62rem; letter-spacing: 0.06em; }
       .upload-bar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
       .upload-bar-text { font-size: 0.76rem; line-height: 1.6; }
 
@@ -1159,16 +1255,15 @@
           </p>
         </div>
 
-        <div class="upload-bar">
-          <div class="upload-bar-text">
-            <strong>海报展厅：</strong>点击任意海报卡片可放大查看版式系统、字体组合与光影修图逻辑。
-          </div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--dark-muted);">CLICK POSTER TO INSPECT SPECS</div>
+        <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="作品分类">
+          <!-- JS 动态注入分类筛选 -->
         </div>
 
         <div class="poster-grid" id="posterGrid">
-          <!-- JS 动态注入 4 张海报展品 -->
+          <!-- JS 动态注入作品 -->
         </div>
+
+        <div class="gallery-count mono" id="galleryCount"></div>
       </div>
     </section>
 
@@ -1447,87 +1542,117 @@
     /* ==========================================================================
        1. 海报展厅数据 (可直接把 img 换成本地路径如 "./posters/mikami.jpg")
        ========================================================================== */
-    const POSTERS = [
-      {
-        id: 0,
-        code: "KV-01 / COMMERCIAL CO-BRAND",
-        title: "瑞幸咖啡 × 明星联名 商业宣传海报（KV）",
-        spec: "3:4 · 冷暖光影统一 · 品牌物料一致性融合",
-        img: "./assets/poster-01.png",
-        mastTitle: "LUCKIN COFFEE<br>CO-BRAND KV",
-        mastSub: "COMMERCIAL KEY VISUAL",
-        grid: "12-Column Swiss Asymmetric Grid",
-        typography: "手写营销文案 + 卖点标签排版",
-        lighting: "主导画面构图与冷暖光影统一，在高保真保持联名杯套、纸袋与品牌 Logo 一致性的前提下，完成手写营销文案与卖点标签排版。",
-        purpose: "适用于品牌联名新品宣发、门店物料延展及社交媒体 3:4 首图投放。",
-        showOverlay: false
-      },
-      {
-        id: 1,
-        code: "KV-02 / EXHIBITION VISUAL",
-        title: "“零碳呼吸”绿色会展主视觉海报",
-        spec: "3:4 · 建筑几何构图 · 三等奖作品",
-        img: "./assets/poster-02.jpg",
-        mastTitle: "ZERO CARBON<br>GREEN EXPO",
-        mastSub: "SPATIAL & GRAPHIC SYSTEM",
-        grid: "Modular Architectural Grid",
-        typography: "Grotesk Sans + Technical Index",
-        lighting: "摒弃传统陈旧环保配色，采用冷峻混凝土灰调搭配生态青绿视觉锚点，强化现代展陈高级感。",
-        purpose: "大学生绿色会展创新创意挑战赛三等奖核心主视觉（KV）及导视物料延展。",
-        showOverlay: true
-      },
-      {
-        id: 2,
-        code: "KV-03 / DRAMA KEY ART",
-        title: "《第37次静音》心理剧概念先导海报",
-        spec: "3:4 · 35mm 舞台光影 · 校级一等奖",
-        img: "./assets/poster-03.jpg",
-        mastTitle: "37TH MUTE<br>STAGE DRAMA",
-        mastSub: "1ST PRIZE ORIGINAL SCRIPT",
-        grid: "Cinematic Widescreen-in-Vertical",
-        typography: "Condensed Display + Timecode Lockup",
-        lighting: "提取舞台冷白追光与暗场张力，以极简排版营造悬疑短剧/舞台剧宣发氛围。",
-        purpose: "校级心理情景剧大赛一等奖宣发海报及竖屏短剧概念封面。",
-        showOverlay: true
-      },
-      {
-        id: 3,
-        code: "KV-04 / XHS HIGH-CTR COVER",
-        title: "高点击率商业穿搭/人物时尚首图排版",
-        spec: "3:4 · OCR 友好排版 · 三创赛创意方法论",
-        img: "./assets/poster-04.jpg",
-        mastTitle: "EDITORIAL<br>LOOKBOOK 26",
-        mastSub: "SOCIAL MEDIA COVER SYSTEM",
-        grid: "Mobile Feed Safe-Zone Grid",
-        typography: "High-Contrast Editorial Lockup",
-        lighting: "针对小红书信息流双列瀑布流设计：上方预留 OCR 可识别核心钩子区，底部保留干净留白。",
-        purpose: "商业品牌种草、人物 IP 账号视觉规范及高点击首图模版。",
-        showOverlay: true
-      }
+    const WORKS = [
+      { cat:"commercial", code:"KV-01 / COMMERCIAL CO-BRAND", title:"瑞幸咖啡 × 明星联名 商业宣传海报", spec:"3:4 · 冷暖光影统一 · 品牌物料一致性", img:"./assets/works/commercial/01-luckin-cobrand.jpg", feature:true,
+        grid:"12-Column Swiss Asymmetric Grid", typography:"手写营销文案 + 卖点标签排版",
+        lighting:"主导画面构图与冷暖光影统一，在高保真保持联名杯套、纸袋与品牌 Logo 一致性的前提下，完成手写营销文案与卖点标签排版。",
+        purpose:"品牌联名新品宣发、门店物料延展及社交媒体 3:4 首图投放。" },
+
+      { cat:"guofeng", code:"CN-01 / CHARACTER POSTER", title:"顾横波 · 古风人物角色海报", spec:"3:4 · 竖排书法标题 · 紫调柔光",
+        img:"./assets/works/guofeng/02-guhua-guhengbo.jpg",
+        grid:"Vertical Calligraphy Lockup", typography:"书法标题 + 竖排小字题跋",
+        lighting:"紫调柔光与浅景深虚化背景，人物肤质保留细腻高光，暗部压青避免发灰。",
+        purpose:"古风 IP 角色宣发、短剧人物卡及社交平台竖版封面。" },
+      { cat:"guofeng", code:"CN-02 / CHARACTER POSTER", title:"管道升 · 古风人物角色海报", spec:"3:4 · 墨绿主调 · 竹影层次",
+        img:"./assets/works/guofeng/03-guhua-guandaosheng.jpg",
+        grid:"Vertical Calligraphy Lockup", typography:"书法标题 + 篆刻印章点缀",
+        lighting:"墨绿主调搭配竹影前景虚化，冷调侧光勾勒轮廓，营造书卷气与清冷感。",
+        purpose:"古风 IP 角色宣发、文旅主题视觉及竖版海报延展。" },
+      { cat:"guofeng", code:"CN-03 / CHARACTER POSTER", title:"卞玉京 · 古风人物角色海报", spec:"3:4 · 素白留白 · 琴心冷月",
+        img:"./assets/works/guofeng/04-guhua-bianyujing.jpg",
+        grid:"Negative Space Editorial", typography:"书法标题 + 竖排诗句",
+        lighting:"大面积素白留白，柔和窗光散射，弱化对比突出人物静谧气质。",
+        purpose:"古风 IP 角色宣发、诗集/文创视觉及竖版封面。" },
+      { cat:"guofeng", code:"CN-04 / HANFU PORTRAIT", title:"唐风华服 · 珠翠头面人像", spec:"3:4 · 高饱和红蓝 · 珠翠细节",
+        img:"./assets/works/guofeng/05-guhua-tanghuafu.jpg",
+        grid:"Centered Symmetric Portrait", typography:"无字视觉 / 纯人像",
+        lighting:"暖调柔光 + 背景散景光斑，重点还原珠翠、金饰与刺绣的材质反光。",
+        purpose:"汉服商拍、妆造展示及国风品牌视觉素材。" },
+
+      { cat:"festival", code:"FS-01 / FESTIVAL KEY VISUAL", title:"新春福运 · 节日主题人像海报", spec:"3:4 · 中国红主调 · 灯笼阵列",
+        img:"./assets/works/festival/06-festival-newyear.jpg",
+        grid:"Symmetrical Festival Grid", typography:"手写福字 + 英文贺岁点缀",
+        lighting:"高饱和中国红统一色调，暖光环境反射，金属与绒面材质分区提亮。",
+        purpose:"春节节点营销主视觉、品牌贺岁海报及社交平台节日首图。" },
+
+      { cat:"fashion", code:"ED-01 / STUDIO PORTRAIT", title:"黑白极简 · 棚拍时尚人像", spec:"3:4 · 灰底纯净 · 硬光塑形",
+        img:"./assets/works/fashion/07-fashion-studio.jpg",
+        grid:"Single Figure Studio Grid", typography:"无字视觉 / 纯人像",
+        lighting:"纯净灰底 + 单侧硬光，强调针织纹理与皮革包具的高光质感。",
+        purpose:"电商模特图、服饰详情页主图及品牌 Lookbook。" },
+      { cat:"fashion", code:"ED-02 / TECHWEAR LOOKBOOK", title:"银灰机能风 · 多视图服饰设定", spec:"3:4 · 多角度拼版 · 灰调统一",
+        img:"./assets/works/fashion/08-fashion-techwear.jpg",
+        grid:"Multi-View Composite Layout", typography:"无字视觉 / 纯人像",
+        lighting:"中性灰背景配柔光箱均匀布光，保证多角度拼版的色温与明度一致。",
+        purpose:"服饰 SKU 多角度展示、机能风品牌 Lookbook 及详情页延展。" },
+      { cat:"fashion", code:"ED-03 / STREET STYLE", title:"街头机能 · 户外街拍人像", spec:"3:4 · 自然光 · 城市背景",
+        img:"./assets/works/fashion/09-fashion-street.jpg",
+        grid:"Environmental Street Frame", typography:"无字视觉 / 纯人像",
+        lighting:"自然侧逆光 + 街景环境光，保留皮肤真实质感与暗部细节。",
+        purpose:"街头潮流品牌种草、社媒穿搭内容及电商场景图。" },
+      { cat:"fashion", code:"ED-04 / STREET STYLE", title:"涂鸦墙前 · 街头风格人像", spec:"3:4 · 涂鸦背景 · 高饱和撞色",
+        img:"./assets/works/fashion/10-fashion-graffiti.jpg",
+        grid:"Environmental Street Frame", typography:"无字视觉 / 纯人像",
+        lighting:"日光直射配涂鸦墙彩色反射，人物黑调服饰与背景形成强对比。",
+        purpose:"潮流品牌视觉、街头风格内容及社交平台封面。" },
+
+      { cat:"concept", code:"CC-01 / AIGC CONCEPT ART", title:"浪化猛虎 · 超现实概念创作", spec:"4:5 · 日落海景 · 流体拟态",
+        img:"./assets/works/concept/11-concept-tigerwave.jpg",
+        grid:"Cinematic Vertical Composition", typography:"无字视觉 / 纯画面",
+        lighting:"日落暖调环境光，浪体内部保留半透明散射，泡沫与飞溅细节分层刻画。",
+        purpose:"AIGC 概念视觉展示、品牌创意提案及艺术向内容传播。" },
+      { cat:"concept", code:"CC-02 / AIGC CONCEPT ART", title:"黑白武士 · 高对比概念人像", spec:"3:4 · 纯黑白 · 碎屑动态",
+        img:"./assets/works/concept/12-concept-samurai.jpg",
+        grid:"Dynamic Diagonal Composition", typography:"无字视觉 / 纯画面",
+        lighting:"单光源强对比黑白处理，碎屑与布料动态以高速快门质感凝固。",
+        purpose:"游戏/影视概念设定、男性向视觉内容及硬核风格海报。" },
+      { cat:"concept", code:"CC-03 / AIGC CONCEPT ART", title:"光刃少女 · 二次元战斗场景", spec:"16:9 · 冷蓝光效 · 动态构图",
+        img:"./assets/works/concept/13-concept-anime.jpg",
+        grid:"Widescreen Action Frame", typography:"无字视觉 / 纯画面",
+        lighting:"冷蓝主光叠加彩色粒子光效，高速运动模糊强化冲击力与速度感。",
+        purpose:"动画/游戏 KV、番剧宣传视觉及宽幅横版物料。" },
+      { cat:"concept", code:"CC-04 / CHARACTER KEY ART", title:"PSYCHUM · 角色主视觉海报", spec:"3:4 · 朱红背景 · 水花环绕",
+        img:"./assets/works/concept/14-concept-psychum.jpg",
+        grid:"Centered Key Art Grid", typography:"Didone Serif 主标题 + 英文副标",
+        lighting:"朱红纯色背景配高光水花折射，金属盔甲冷光与暖背景形成互补对比。",
+        purpose:"游戏角色主视觉、IP 宣发 KV 及周边视觉延展。" }
     ];
 
+    const CATS = [
+      { key:"all",        label:"全部作品" },
+      { key:"commercial", label:"商业联名" },
+      { key:"guofeng",    label:"国风人物" },
+      { key:"fashion",    label:"时尚人像" },
+      { key:"concept",    label:"概念创作" },
+      { key:"festival",   label:"节日主题" }
+    ];
+
+    let activeCat = "all";
+
     const posterGrid = document.getElementById("posterGrid");
+    const galleryFilters = document.getElementById("galleryFilters");
+    const galleryCount = document.getElementById("galleryCount");
+
+    function renderFilters() {
+      galleryFilters.innerHTML = CATS.map(c => {
+        const n = c.key === "all" ? WORKS.length : WORKS.filter(w => w.cat === c.key).length;
+        if (!n) return "";
+        return `<button class="filter-btn${activeCat===c.key?' active':''}" data-cat="${c.key}" role="tab" aria-selected="${activeCat===c.key}">${c.label}<span class="cnt">${String(n).padStart(2,'0')}</span></button>`;
+      }).join("");
+    }
 
     function renderPosters() {
-      posterGrid.innerHTML = "";
-      POSTERS.forEach((p, idx) => {
-        const item = document.createElement("article");
-        item.className = "poster-item";
-        item.innerHTML = `
+      const list = activeCat === "all" ? WORKS : WORKS.filter(w => w.cat === activeCat);
+      posterGrid.innerHTML = list.map((p) => {
+        const idx = WORKS.indexOf(p);
+        return `
+        <article class="poster-item${p.feature?' is-feature':''}">
           <div class="poster-frame" onclick="openLightbox(${idx})">
             <img src="${p.img}" alt="${p.title}" loading="lazy" />
-            ${p.showOverlay ? `
-              <div class="poster-typo-overlay">
-                <div class="poster-typo-top">
-                  <span>${p.code}</span>
-                  <span>2026</span>
-                </div>
-                <div class="poster-typo-bottom">
-                  <h4>${p.mastTitle}</h4>
-                  <p>${p.mastSub}</p>
-                </div>
-              </div>
-            ` : ""}
+            <div class="poster-hover">
+              <span class="poster-hover-code">${p.code}</span>
+              <span class="poster-hover-view">VIEW ↗</span>
+            </div>
           </div>
           <div class="poster-meta">
             <div>
@@ -1535,11 +1660,20 @@
               <div class="poster-spec">${p.spec}</div>
             </div>
           </div>
-        `;
-        posterGrid.appendChild(item);
-      });
+        </article>`;
+      }).join("");
+      galleryCount.textContent = `SHOWING ${String(list.length).padStart(2,'0')} / ${String(WORKS.length).padStart(2,'0')} WORKS — CLICK TO INSPECT SPECS`;
     }
 
+    galleryFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      renderFilters();
+      renderPosters();
+    });
+
+    renderFilters();
     renderPosters();
 
     /* ==========================================================================
@@ -1551,7 +1685,7 @@
     const lbClose = document.getElementById("lbClose");
 
     function openLightbox(idx) {
-      const p = POSTERS[idx];
+      const p = WORKS[idx];
       lbImg.src = p.img;
       lbImg.alt = p.title;
       lbInfo.innerHTML = `
