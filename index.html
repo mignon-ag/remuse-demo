@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Technical SEO: TDK & Canonical -->
+  <title>AIGC 视觉设计作品集 | 商业联名海报 KV · ComfyUI 工作流 · AI 视频</title>
+  <meta name="description" content="AIGC 视觉设计与内容运营作品集：商业联名海报（KV）美术设计、ComfyUI 节点工作流搭建、本地多模态部署与 AI 视频生产。" />
+  <meta name="keywords" content="视觉海报设计, 商业KV海报, SEO运营, 搜索增长, 短剧编剧, AI分镜, 小红书搜商运营, 大健康内容SEO" />
+  <link rel="canonical" href="https://mignon-ag.github.io/remuse-demo/" />
+
+  <!-- Open Graph / 社交分享 SEO -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="AIGC 视觉设计作品集 | 商业联名海报 KV · ComfyUI 工作流" />
+  <meta property="og:description" content="商业联名海报视觉展厅、ComfyUI 高可控视觉流水线、AI 短剧脚本与小红书运营闭环。" />
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "jobTitle": "AIGC 视觉设计师 / ComfyUI 工作流搭建 / AI 视频与新媒体运营",
+    "knowsAbout": ["Key Visual Poster Design", "Technical SEO", "Search Intent Architecture", "Short Drama Screenwriting", "AIGC Workflow", "Xiaohongshu Growth"],
+    "award": [
+      "校级心理情景剧大赛一等奖",
+      "第十四届全国大学生电子商务三创赛校级最佳创意奖",
+      "大学生绿色会展创新创意挑战赛三等奖",
+      "第五届江西省高校图书馆超星杯优秀个人及优秀图情委员"
+    ]
+  }
+  </script>
+
+  <!-- 现代编辑器字体系统 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. 瑞士编辑风设计变量 (Strict Swiss Editorial System)
+       ========================================================================== */
+    :root {
+      --paper: #F4F3EF;
+      --paper-alt: #EAE8E1;
+      --white: #FFFFFF;
+      --ink: #0B0B0C;
+      --ink-2: #4A4A46;
+      --ink-3: #7E7D77;
+      --line: #D4D2CA;
+
+      --dark-bg: #0A0A0B;
+      --dark-surface: #131316;
+      --dark-ink: #F2F1ED;
+      --dark-muted: #8E8D87;
+      --dark-line: #252529;
+
+      /* 唯一克制的强调色：国际朱砂红 */
+      --accent: #C8281E;
+
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Sans SC', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .serif-italic { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+
+    /* ==========================================================================
+       2. 极简建筑导航栏 (Minimal Architectural Header)
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 243, 239, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-3);
+      font-weight: 400;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav a span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
+    }
+
+    .nav a:hover { color: var(--ink); }
+
+    .header-cta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      background: var(--ink);
+      color: var(--paper);
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+
+    .header-cta:hover { background: var(--accent); }
+
+    /* ==========================================================================
+       3. Hero 首屏 (High-Contrast Editorial Type + Meta Grid)
+       ========================================================================== */
+    .hero {
+      padding: 72px 0 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 56px;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title .serif-italic {
+      font-size: 1.08em;
+      font-weight: 400;
+      color: var(--ink-2);
+    }
+
+    .hero-side {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      font-size: 0.9rem;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+
+    .hero-side strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .meta-cell {
+      padding: 22px 24px 22px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 24px;
+    }
+
+    .meta-cell:first-child { padding-left: 0; }
+    .meta-cell:last-child { border-right: none; }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .meta-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. 01 海报与视觉美术暗房展厅 (Darkroom Poster Gallery)
+       ========================================================================== */
+    .darkroom {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .section-head-dark {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--dark-line);
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .sec-index {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .sec-h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .sec-sub-dark {
+      max-width: 440px;
+      font-size: 0.9rem;
+      color: var(--dark-muted);
+    }
+
+    /* 本地海报一键测试条 */
+    .upload-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-line);
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .upload-bar-text {
+      font-size: 0.84rem;
+      color: var(--dark-muted);
+    }
+
+    .upload-bar-text strong { color: var(--dark-ink); font-weight: 600; }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .poster-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poster-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #18181B;
+      border: 1px solid var(--dark-line);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .poster-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    }
+
+    .poster-item:hover .poster-frame img {
+      transform: scale(1.03);
+    }
+
+    /* 模拟商业海报级版式叠层（当未替换本地图时展示专业排版设计感） */
+    .poster-typo-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,11,0.55) 0%, rgba(10,10,11,0) 35%, rgba(10,10,11,0) 55%, rgba(10,10,11,0.88) 100%);
+      pointer-events: none;
+    }
+
+    .poster-typo-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.85);
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      padding-bottom: 8px;
+    }
+
+    .poster-typo-bottom h4 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.05;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .poster-typo-bottom p {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.08em;
+    }
+
+    .poster-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--dark-line);
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .poster-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--dark-ink);
+    }
+
+    .poster-spec {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--dark-muted);
+    }
+
+    .poster-replace-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--dark-ink);
+      border: 1px solid var(--dark-line);
+      padding: 4px 8px;
+      white-space: nowrap;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .poster-replace-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       5. 02 硬核 SEO 搜索增长与架构 (SEO Strategy & SERP Lab)
+       ========================================================================== */
+    .seo-section {
+      padding: 96px 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head-light {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .seo-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+      overflow-x: auto;
+    }
+
+    .seo-tab {
+      padding: 14px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-3);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .seo-tab:hover { color: var(--ink); }
+
+    .seo-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .seo-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .seo-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 28px;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pixel-ok {
+      color: #15803D;
+      font-weight: 600;
+    }
+
+    /* 真实 SERP 模拟框 */
+    .serp-box {
+      padding: 20px;
+      border: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .serp-url {
+      font-size: 0.78rem;
+      color: #202124;
+      margin-bottom: 4px;
+      font-family: Arial, sans-serif;
+    }
+
+    .serp-title {
+      font-size: 1.18rem;
+      color: #1A0DAB;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      font-family: Arial, sans-serif;
+    }
+
+    .serp-desc {
+      font-size: 0.85rem;
+      color: #4D5156;
+      line-height: 1.55;
+      font-family: Arial, sans-serif;
+    }
+
+    .serp-desc b { color: #202124; }
+
+    .serp-sitelinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F3F4;
+      font-size: 0.78rem;
+      color: #1A0DAB;
+    }
+
+    /* 语义树 H1-H3 */
+    .dom-tree {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.85;
+      color: var(--ink-2);
+      background: var(--paper);
+      padding: 18px;
+      border: 1px solid var(--line);
+    }
+
+    .dom-tag {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    /* 关键词矩阵表 */
+    .kw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .kw-table th {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .kw-table td {
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .intent-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    /* 技术 SEO 审计条 */
+    .tech-seo-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-top: none;
+      background: var(--white);
+    }
+
+    .tech-cell {
+      padding: 20px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .tech-cell:last-child { border-right: none; }
+
+    .tech-code {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tech-desc {
+      font-size: 0.83rem;
+      color: var(--ink-2);
+    }
+
+    /* ==========================================================================
+       6. 03 短剧编剧、AI分镜与小红书增长 (Narrative & XHS Growth)
+       ========================================================================== */
+    .narrative-section {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .script-manuscript {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-line);
+      padding: 36px;
+    }
+
+    .manuscript-head {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--dark-line);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--dark-muted);
+    }
+
+    .beat-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--dark-line);
+    }
+
+    .beat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .beat-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .beat-body {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: #DCDAD3;
+    }
+
+    .beat-prompt {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #0A0A0B;
+      border-left: 2px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--dark-muted);
+      line-height: 1.55;
+    }
+
+    .xhs-dossier {
+      border: 1px solid var(--dark-line);
+      background: var(--dark-surface);
+      padding: 32px;
+    }
+
+    .xhs-funnel-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .xhs-funnel-item:last-child { border-bottom: none; }
+
+    .funnel-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .funnel-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .funnel-text {
+      font-size: 0.86rem;
+      color: var(--dark-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       7. 04 履历与荣誉索引表 (Architectural Credentials Index)
+       ========================================================================== */
+    .index-section {
+      padding: 96px 0;
+      background: var(--paper);
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--ink);
+    }
+
+    .index-table tr {
+      border-bottom: 1px solid var(--line);
+      transition: background 0.15s;
+    }
+
+    .index-table tr:hover {
+      background: var(--paper-alt);
+    }
+
+    .index-table td {
+      padding: 20px 16px 20px 0;
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    .col-year {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-3);
+      width: 110px;
+    }
+
+    .col-award {
+      font-weight: 700;
+      width: 32%;
+    }
+
+    .col-desc {
+      color: var(--ink-2);
+    }
+
+    .col-distinction {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8. Footer & Lightbox Modal
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--ink);
+      padding: 64px 0 48px;
+      background: var(--paper);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .footer-big {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-flat {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 12px 22px;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .btn-flat:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-flat-solid {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-flat-solid:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-3);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Lightbox 海报精看弹窗 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 8, 9, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      max-width: 1060px;
+      width: 100%;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-line);
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .lightbox-img-wrap {
+      background: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-right: 1px solid var(--dark-line);
+    }
+
+    .lightbox-img-wrap img {
+      max-height: 78vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-info {
+      padding: 36px;
+      color: var(--dark-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--dark-ink);
+      border: 1px solid var(--dark-line);
+      padding: 6px 12px;
+      background: var(--dark-bg);
+    }
+
+    .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 12px 20px;
+      border-left: 3px solid var(--accent);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       9. 响应式适配 (Responsive)
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .poster-grid { grid-template-columns: repeat(2, 1fr); }
+      .seo-workspace, .split-grid, .hero-top, .lightbox-inner { grid-template-columns: 1fr; }
+      .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+      .lightbox-img-wrap { border-right: none; border-bottom: 1px solid var(--dark-line); }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 20px; }
+      .nav { display: none; }
+      .hero-meta-strip, .tech-seo-strip { grid-template-columns: 1fr 1fr; }
+      .poster-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-actions { justify-content: flex-start; }
+      .index-table td { display: block; width: 100%; padding: 6px 0; }
+      .index-table tr { display: block; padding: 14px 0; }
+      .col-distinction { text-align: left; color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span>PORTFOLIO</span>
+        <span class="brand-code">AIGC VISUAL / COMFYUI / AI VIDEO</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#posters"><span>01</span>海报视觉</a>
+        <a href="#seo"><span>02</span>SEO 搜索增长</a>
+        <a href="#narrative"><span>03</span>短剧与小红书</a>
+        <a href="#index"><span>04</span>履历索引</a>
+      </nav>
+      <a href="#contact" class="header-cta">CONTACT / 联系</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">PORTFOLIO ARCHIVE — 2022–2026</div>
+            <h1 class="hero-title">
+              视觉海报造势，<br />
+              <span class="serif-italic">Search Intent</span> 承接流量，<br />
+              短剧叙事完成转化。
+            </h1>
+          </div>
+          <div class="hero-side">
+            <strong>CORE POSITIONING</strong>
+            不堆砌虚无概念的跨界创作者。左手商业宣传海报（KV）排版与光影合成，右手 SEO 关键词漏斗、小红书搜商优化与 AI 短剧剧本架构。
+          </div>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div class="meta-cell">
+            <div class="meta-label">Visual & Poster</div>
+            <div class="meta-val">娱乐商业宣传海报 · 会展主视觉</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Search & Growth</div>
+            <div class="meta-val">技术 SEO · TDK · 小红书搜商</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Script & AIGC</div>
+            <div class="meta-val">竖屏短剧剧本 · AI 分镜工作流</div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Domain Moat</div>
+            <div class="meta-val">医学影像背景 · 大健康科普壁垒</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 海报与视觉美术展厅 -->
+    <section id="posters" class="darkroom">
+      <div class="container">
+        <div class="section-head-dark">
+          <div>
+            <span class="sec-index">01 / KEY VISUAL & POSTER ARCHIVE</span>
+            <h2 class="sec-h2">宣传海报与视觉美术展厅</h2>
+          </div>
+          <p class="sec-sub-dark">
+            商业宣传海报的核心不是“把图P漂亮”，而是通过视觉层级（Focal Point）、中日英字体锁扣（Lockup）与情绪色调，在 0.8 秒内完成信息传达与消费驱动。
+          </p>
+        </div>
+
+        <div class="upload-bar">
+          <div class="upload-bar-text">
+            <strong>海报展厅：</strong>点击任意海报卡片可放大查看版式系统、字体组合与光影修图逻辑。
+          </div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--dark-muted);">CLICK POSTER TO INSPECT SPECS</div>
+        </div>
+
+        <div class="poster-grid" id="posterGrid">
+          <!-- JS 动态注入 4 张海报展品 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 硬核 SEO 搜索增长与架构 -->
+    <section id="seo" class="seo-section">
+      <div class="container">
+        <div class="section-head-light">
+          <div>
+            <span class="sec-index">02 / SEARCH ENGINE OPTIMIZATION</span>
+            <h2 class="sec-h2">SEO 搜索架构与流量闭环实战</h2>
+          </div>
+          <p style="max-width: 460px; font-size: 0.92rem; color: var(--ink-2);">
+            脱胎于“省级优秀图情委员”信息检索与策展训练。以下展示从 <strong>SERP 展现优化、H 标签语义树</strong>到<strong>搜索意图关键词矩阵</strong>的真实落地工作法。
+          </p>
+        </div>
+
+        <div class="seo-tabs" role="tablist">
+          <button class="seo-tab active" data-seo="ent">CASE A / 商业联名宣发与海报长尾词</button>
+          <button class="seo-tab" data-seo="med">CASE B / 大健康医疗科普 E-E-A-T 护城河</button>
+          <button class="seo-tab" data-seo="xhs">CASE C / 小红书站内搜商与 OCR 排名</button>
+        </div>
+
+        <div class="seo-workspace">
+          <!-- 左栏：SERP 结果模拟器 + DOM 语义树 -->
+          <div class="seo-panel">
+            <div class="panel-label">
+              <span>SERP SNIPPET PREVIEW (桌面端搜索展现)</span>
+              <span class="pixel-ok" id="serpPixelStatus">Title: 538px / 600px [PASS]</span>
+            </div>
+            <div class="serp-box" id="serpPreviewBox">
+              <!-- JS 动态更新 -->
+            </div>
+
+            <div class="panel-label">
+              <span>ON-PAGE SEMANTIC HIERARCHY (语义结构树)</span>
+              <span>Schema: JSON-LD Ready</span>
+            </div>
+            <div class="dom-tree" id="domTreeBox">
+              <!-- JS 动态更新 -->
+            </div>
+          </div>
+
+          <!-- 右栏：搜索意图关键词矩阵表 -->
+          <div class="seo-panel">
+            <div class="panel-label">
+              <span>SEARCH INTENT KEYWORD MATRIX (搜索意图漏斗表)</span>
+              <span id="seoStrategyTag">TOFU → MOFU → BOFU</span>
+            </div>
+            <table class="kw-table">
+              <thead>
+                <tr>
+                  <th>核心/长尾词根</th>
+                  <th>搜索意图</th>
+                  <th>竞争度</th>
+                  <th>着陆页与转化策略</th>
+                </tr>
+              </thead>
+              <tbody id="kwTableBody">
+                <!-- JS 动态更新 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 本页实装的技术 SEO 指标栏 -->
+        <div class="tech-seo-strip">
+          <div class="tech-cell">
+            <div class="tech-code"><script type="application/ld+json"></div>
+            <div class="tech-desc">本网页已实装 Schema.org Person 与 Award 结构化数据，提升搜索引擎富媒体识别率。</div>
+          </div>
+          <div class="tech-cell">
+            <div class="tech-code">Semantic HTML5 + ARIA</div>
+            <div class="tech-desc">严格区分 <main> / <section> / <article> 与单一 H1 权重，拒绝无语义 div 嵌套。</div>
+          </div>
+          <div class="tech-cell">
+            <div class="tech-code">E-E-A-T Authority</div>
+            <div class="tech-desc">利用医学影像学专业实操背景，解决医疗/健康类内容在搜索算法中的可信度瓶颈。</div>
+          </div>
+          <div class="tech-cell">
+            <div class="tech-code">CTR & Dwell Time</div>
+            <div class="tech-desc">Meta Description 植入数字钩子与痛点词，结合互动预览降低跳出率（Bounce Rate）。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 短剧编剧、AI分镜与小红书增长 -->
+    <section id="narrative" class="narrative-section">
+      <div class="container">
+        <div class="section-head-dark">
+          <div>
+            <span class="sec-index">03 / DRAMA SCRIPTING & XHS GROWTH</span>
+            <h2 class="sec-h2">短剧节奏控制 × AI 分镜 × 小红书运营</h2>
+          </div>
+          <p class="sec-sub-dark">
+            把校级一等奖心理情景剧的强冲突写法，拆解为可复制的 30 秒竖屏短剧节拍表与小红书流量漏斗。
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <!-- 左侧：标准剧本 + AI 分镜提示词 -->
+          <div class="script-manuscript">
+            <div class="manuscript-head">
+              <span>SCRIPT:《第37次静音》</span>
+              <span>FORMAT: 9:16 VERTICAL DRAMA</span>
+            </div>
+
+            <div class="beat-row">
+              <div class="beat-time">00:00–00:05<br>HOOK / 钩子</div>
+              <div class="beat-body">
+                <strong>【内景 · 深夜出租屋】</strong><br>
+                手机屏幕白光刺痛双眼，微信弹出第 12 条修改消息。主角面无表情删掉长段反驳，反手打出“好的收到”。画面突然切黑。
+                <div class="beat-prompt">
+                  AIGC Prompt (Kling/MJ): Extreme close-up of exhausted young Asian protagonist in pitch-dark room, harsh cold blue smartphone light reflecting in eyes, cinematic anamorphic lens, 35mm grain --ar 9:16
+                </div>
+              </div>
+            </div>
+
+            <div class="beat-row">
+              <div class="beat-time">00:06–00:18<br>CONFLICT / 冲突</div>
+              <div class="beat-body">
+                <strong>画外音（极度温和）：</strong>“大家都说我情绪最稳定。”<br>
+                话音未落，手肘扫翻水杯，玻璃碎裂声刺耳，他却死死咬住嘴唇不出声，颤抖着去擦积水——<strong>用视听反差外化隐忍</strong>。
+              </div>
+            </div>
+
+            <div class="beat-row">
+              <div class="beat-time">00:19–00:30<br>TWIST / 反转</div>
+              <div class="beat-body">
+                屏幕弹出系统通知：【本月静音模式已累计 720 小时】。主角停住动作，盯着屏幕倒影冷笑，长按关机键。<br>
+                <strong>台词：</strong>“第 37 次退让。今晚起，我不演了。”
+              </div>
+            </div>
+          </div>
+
+          <!-- 右侧：小红书搜商与爆款工程 -->
+          <div class="xhs-dossier">
+            <div class="manuscript-head">
+              <span>XHS GROWTH SYSTEM</span>
+              <span>三创赛最佳创意奖方法论迁移</span>
+            </div>
+
+            <div class="xhs-funnel-item">
+              <div class="funnel-step">STEP 01 / 封面视觉与 OCR 词频</div>
+              <div class="funnel-title">3:4 首图视觉冲击 + 大字关键词可识别</div>
+              <div class="funnel-text">
+                小红书算法会通过 OCR 提取封面文字。设计首图时，将核心搜索词置于上半区高对比色块中（如“肺结节自查”“零基础海报排版”），同时兼顾美工呼吸感与系统打标精准度。
+              </div>
+            </div>
+
+            <div class="xhs-funnel-item">
+              <div class="funnel-step">STEP 02 / 标题 A/B 与搜索卡位</div>
+              <div class="funnel-title">前置痛点词 + 反常识结果 + 身份信任背书</div>
+              <div class="funnel-text">
+                将《怎么看CT片》重构为《体检报告写“肺结节”先别慌！影像科在读生教你3秒抓重点》，让搜索流量与信息流点击率（CTR）同步提升。
+              </div>
+            </div>
+
+            <div class="xhs-funnel-item">
+              <div class="funnel-step">STEP 03 / 评论区截流与私域承接</div>
+              <div class="funnel-title">结构化干货正文 + 互动钩子</div>
+              <div class="funnel-text">
+                正文采用“痛点共鸣 → 三步清单 → 避坑提醒”降低阅读阻力；文末埋设具体资料诱饵（如“回复【分镜表】发完整模板”），拉高赞藏评比以撬动下一级流量池。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 履历与荣誉索引表 -->
+    <section id="index" class="index-section">
+      <div class="container">
+        <div class="section-head-light">
+          <div>
+            <span class="sec-index">04 / CREDENTIALS & ARCHIVE INDEX</span>
+            <h2 class="sec-h2">竞赛履历与跨界背景索引</h2>
+          </div>
+          <p style="max-width: 440px; font-size: 0.9rem; color: var(--ink-2);">
+            所有经历均按商业岗位能力重构：剧本创作、创意策划、视觉美工、信息检索与长期高自律交付。
+          </p>
+        </div>
+
+        <table class="index-table">
+          <tbody>
+            <tr>
+              <td class="col-year">2023</td>
+              <td class="col-award">校级心理情景剧大赛</td>
+              <td class="col-desc">担任主创编剧与导演，把控强情绪冲突剧本撰写、台词节奏与舞台灯光视听调度。</td>
+              <td class="col-distinction" style="color: var(--accent);">校级一等奖</td>
+            </tr>
+            <tr>
+              <td class="col-year">2024</td>
+              <td class="col-award">第十四届全国大学生电子商务“三创赛”</td>
+              <td class="col-desc">主导细分市场痛点挖掘、差异化品牌创意构思与路演商业视觉包装。</td>
+              <td class="col-distinction" style="color: var(--accent);">校级最佳创意奖 / 院二等</td>
+            </tr>
+            <tr>
+              <td class="col-year">2023</td>
+              <td class="col-award">大学生绿色会展创新创意挑战赛</td>
+              <td class="col-desc">负责会展主视觉 KV 设计、展板平面网格排版与生态主题色彩规范输出。</td>
+              <td class="col-distinction">三等奖</td>
+            </tr>
+            <tr>
+              <td class="col-year">省级荣誉</td>
+              <td class="col-award">第五届江西省高校图书馆超星杯</td>
+              <td class="col-desc">担任图情委员，主导校园书单信息策展、长尾阅读标签梳理与共读社群运营。</td>
+              <td class="col-distinction">省级优秀个人 & 图情委员</td>
+            </tr>
+            <tr>
+              <td class="col-year">2022</td>
+              <td class="col-award">“微团课”视听内容创作大赛</td>
+              <td class="col-desc">负责短视频/路演脚本撰写、金句提炼及动态演示 PPT 视觉设计。</td>
+              <td class="col-distinction">二等奖</td>
+            </tr>
+            <tr>
+              <td class="col-year">2022–2025</td>
+              <td class="col-award">学业奖学金与专业技能竞赛（CT检查技术）</td>
+              <td class="col-desc">连续三学期获校级奖学金；医学影像专业训练赋予像素级细节敏锐度与大健康科普 SEO 壁垒。</td>
+              <td class="col-distinction">连续三学年获评 / 技能赛三等</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚联系 -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="sec-index">AVAILABLE FOR HIRE / COLLABORATION</span>
+          <h2 class="footer-big">欢迎联系测试海报、SEO 方案或短剧试稿。</h2>
+        </div>
+        <div class="contact-actions">
+          <button class="btn-flat btn-flat-solid" onclick="copyText('182-7055-0869', '已复制手机号')">复制手机号</button>
+          <button class="btn-flat" onclick="copyText('18270550869@163.com', '已复制联系邮箱')">复制投递邮箱</button>
+          <a class="btn-flat" href="mailto:18270550869@163.com">发送邮件</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PORTFOLIO. ALL RIGHTS RESERVED.</span>
+        <span>BUILT WITH SEMANTIC HTML5, JSON-LD SCHEMA & SWISS GRID.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 海报精看 Lightbox 弹窗 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lbClose">CLOSE [ESC]</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-info" id="lbInfo"></div>
+    </div>
+  </div>
+
+  <!-- 复制提示 -->
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    /* ==========================================================================
+       1. 海报展厅数据 (可直接把 img 换成本地路径如 "./posters/mikami.jpg")
+       ========================================================================== */
+    const POSTERS = [
+      {
+        id: 0,
+        code: "KV-01 / COMMERCIAL CO-BRAND",
+        title: "瑞幸咖啡 × 明星联名 商业宣传海报（KV）",
+        spec: "3:4 · 冷暖光影统一 · 品牌物料一致性融合",
+        img: "./assets/poster-01.png",
+        mastTitle: "LUCKIN COFFEE<br>CO-BRAND KV",
+        mastSub: "COMMERCIAL KEY VISUAL",
+        grid: "12-Column Swiss Asymmetric Grid",
+        typography: "手写营销文案 + 卖点标签排版",
+        lighting: "主导画面构图与冷暖光影统一，在高保真保持联名杯套、纸袋与品牌 Logo 一致性的前提下，完成手写营销文案与卖点标签排版。",
+        purpose: "适用于品牌联名新品宣发、门店物料延展及社交媒体 3:4 首图投放。",
+        showOverlay: false
+      },
+      {
+        id: 1,
+        code: "KV-02 / EXHIBITION VISUAL",
+        title: "“零碳呼吸”绿色会展主视觉海报",
+        spec: "3:4 · 建筑几何构图 · 三等奖作品",
+        img: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85",
+        mastTitle: "ZERO CARBON<br>GREEN EXPO",
+        mastSub: "SPATIAL & GRAPHIC SYSTEM",
+        grid: "Modular Architectural Grid",
+        typography: "Grotesk Sans + Technical Index",
+        lighting: "摒弃传统陈旧环保配色，采用冷峻混凝土灰调搭配生态青绿视觉锚点，强化现代展陈高级感。",
+        purpose: "大学生绿色会展创新创意挑战赛三等奖核心主视觉（KV）及导视物料延展。",
+        showOverlay: true
+      },
+      {
+        id: 2,
+        code: "KV-03 / DRAMA KEY ART",
+        title: "《第37次静音》心理剧概念先导海报",
+        spec: "3:4 · 35mm 舞台光影 · 校级一等奖",
+        img: "https://images.unsplash.com/photo-1516280440503-605bb876e6a3?auto=format&fit=crop&w=1000&q=85",
+        mastTitle: "37TH MUTE<br>STAGE DRAMA",
+        mastSub: "1ST PRIZE ORIGINAL SCRIPT",
+        grid: "Cinematic Widescreen-in-Vertical",
+        typography: "Condensed Display + Timecode Lockup",
+        lighting: "提取舞台冷白追光与暗场张力，以极简排版营造悬疑短剧/舞台剧宣发氛围。",
+        purpose: "校级心理情景剧大赛一等奖宣发海报及竖屏短剧概念封面。",
+        showOverlay: true
+      },
+      {
+        id: 3,
+        code: "KV-04 / XHS HIGH-CTR COVER",
+        title: "高点击率商业穿搭/人物时尚首图排版",
+        spec: "3:4 · OCR 友好排版 · 三创赛创意方法论",
+        img: "https://images.unsplash.com/photo-1541377182189-74e4a4ea12e5?auto=format&fit=crop&w=1000&q=85",
+        mastTitle: "EDITORIAL<br>LOOKBOOK 26",
+        mastSub: "SOCIAL MEDIA COVER SYSTEM",
+        grid: "Mobile Feed Safe-Zone Grid",
+        typography: "High-Contrast Editorial Lockup",
+        lighting: "针对小红书信息流双列瀑布流设计：上方预留 OCR 可识别核心钩子区，底部保留干净留白。",
+        purpose: "商业品牌种草、人物 IP 账号视觉规范及高点击首图模版。",
+        showOverlay: true
+      }
+    ];
+
+    const posterGrid = document.getElementById("posterGrid");
+
+    function renderPosters() {
+      posterGrid.innerHTML = "";
+      POSTERS.forEach((p, idx) => {
+        const item = document.createElement("article");
+        item.className = "poster-item";
+        item.innerHTML = `
+          <div class="poster-frame" onclick="openLightbox(${idx})">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            ${p.showOverlay ? `
+              <div class="poster-typo-overlay">
+                <div class="poster-typo-top">
+                  <span>${p.code}</span>
+                  <span>2026</span>
+                </div>
+                <div class="poster-typo-bottom">
+                  <h4>${p.mastTitle}</h4>
+                  <p>${p.mastSub}</p>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+          <div class="poster-meta">
+            <div>
+              <h3 class="poster-title">${p.title}</h3>
+              <div class="poster-spec">${p.spec}</div>
+            </div>
+          </div>
+        `;
+        posterGrid.appendChild(item);
+      });
+    }
+
+    renderPosters();
+
+    /* ==========================================================================
+       2. Lightbox 精看弹窗
+       ========================================================================== */
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbInfo = document.getElementById("lbInfo");
+    const lbClose = document.getElementById("lbClose");
+
+    function openLightbox(idx) {
+      const p = POSTERS[idx];
+      lbImg.src = p.img;
+      lbImg.alt = p.title;
+      lbInfo.innerHTML = `
+        <div>
+          <span class="sec-index">${p.code}</span>
+          <h2 style="font-size:1.5rem; margin-bottom:20px; line-height:1.25;">${p.title}</h2>
+          <div style="border-top:1px solid var(--dark-line); padding-top:18px; margin-bottom:20px;">
+            <div class="meta-label" style="color:var(--dark-muted);">GRID SYSTEM / 版式系统</div>
+            <div style="font-size:0.9rem; margin-bottom:14px;">${p.grid}</div>
+
+            <div class="meta-label" style="color:var(--dark-muted);">TYPOGRAPHY / 字体组合</div>
+            <div style="font-size:0.9rem; margin-bottom:14px;">${p.typography}</div>
+
+            <div class="meta-label" style="color:var(--dark-muted);">ART DIRECTION / 影调与修图逻辑</div>
+            <div style="font-size:0.9rem; color:#D4D2CA; line-height:1.65; margin-bottom:14px;">${p.lighting}</div>
+
+            <div class="meta-label" style="color:var(--dark-muted);">APPLICATION / 商业应用场景</div>
+            <div style="font-size:0.9rem; color:#D4D2CA; line-height:1.65;">${p.purpose}</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;"></div>
+      `;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+
+    /* ==========================================================================
+       3. SEO 交互实验室数据与逻辑
+       ========================================================================== */
+    const SEO_CASES = {
+      ent: {
+        pixelStatus: "Title: 542px / 600px [PASS]",
+        url: "https://studio.example.com › posters › co-brand-kv",
+        title: "品牌联名商业宣传海报设计全案：KV排版规范与高清视觉拆解",
+        desc: "详解品牌联名商业宣发<b>宣传海报</b>设计流程：包含3:4主视觉构图、中英文字体锁扣、冷暖光影统一及印刷/社媒多端尺寸规范。",
+        sitelinks: ["海报原图规范", "字体锁扣模板", "印刷出血线参数"],
+        domTree: [
+          { tag: "H1", text: "品牌联名商业宣传海报（KV）视觉设计与排版复盘" },
+          { tag: "H2", text: "一、核心视觉锚点与冷暖光影统一（Light & Contrast）" },
+          { tag: "H3", text: "1.1 联名物料（杯套/纸袋/Logo）一致性融合规范" },
+          { tag: "H2", text: "二、中英文多语种标题锁扣（Typography Lockup）" },
+          { tag: "H2", text: "三、社媒首图与线下展架多尺寸延展下载" }
+        ],
+        strategyTag: "COMMERCIAL & VISUAL SEO",
+        keywords: [
+          { kw: "品牌联名 宣传海报", intent: "Informational / 灵感检索", kd: "Medium", plan: "专题图集页 + 高清 Alt 描述 + 排版教程，截留商业设计流量" },
+          { kw: "商业活动 KV 海报排版教程", intent: "Informational / 教程词", kd: "Low-Mid", plan: "结构化步骤教程（HowTo Schema），承接设计师长尾搜索" },
+          { kw: "艺人见面会 主视觉海报尺寸", intent: "Commercial / 实操词", kd: "Low", plan: "附带尺寸对照表（Table标签易被 Google 精选摘要抓取）" },
+          { kw: "活动宣传海报外包 报价", intent: "Transactional / 转化词", kd: "High", plan: "底部绑定作品集案例与微信号 CTA，直接转化商业需求" }
+        ]
+      },
+      med: {
+        pixelStatus: "Title: 556px / 600px [PASS]",
+        url: "https://health.example.com › radiology › pulmonary-nodule-ct",
+        title: "体检CT报告“肺结节”怎么看？医学影像实操解析3个核心指标",
+        desc: "由医学影像专业背景撰写，用通俗语言拆解胸部<b>CT检查</b>报告中的<b>肺结节</b>大小、磨玻璃密度与随访周期，避免盲目焦虑。",
+        sitelinks: ["磨玻璃结节解读", "CT随访时间表", "挂号科室建议"],
+        domTree: [
+          { tag: "H1", text: "CT报告提示“肺结节”先别慌：影像学角度看懂3个关键指标" },
+          { tag: "H2", text: "一、为什么体检 CT 查出肺结节的人越来越多？" },
+          { tag: "H2", text: "二、读懂报告单上的 3 个高频专业词汇（附对照表）" },
+          { tag: "H3", text: "2.1 实性结节 vs 纯磨玻璃结节（pGGN）风险差异" },
+          { tag: "H2", text: "三、FAQ：哪些情况需要立即去胸外科复查？" }
+        ],
+        strategyTag: "YMYL / E-E-A-T MEDICAL SEO",
+        keywords: [
+          { kw: "体检肺结节严重吗", intent: "Informational / 焦虑痛点", kd: "High", plan: "强化作者 E-E-A-T 影像专业背书 + FAQPage Schema 抢占首页折叠问答" },
+          { kw: "磨玻璃肺结节 4mm 需要手术吗", intent: "Informational / 精准长尾", kd: "Low", plan: "高度细分长尾词，用医学指南数据表提升页面停留时长（Dwell Time）" },
+          { kw: "CT片子怎么自己看", intent: "Informational / 教学词", kd: "Medium", plan: "图文标注解剖位置 + 科普短视频内嵌，提升页面综合互动信号" },
+          { kw: "低剂量螺旋CT 辐射大吗", intent: "Commercial / 决策前", kd: "Low-Mid", plan: "对比传统胸片剂量数据，引导用户完成正规医院筛查预约" }
+        ]
+      },
+      xhs: {
+        pixelStatus: "小红书标题截断线: 18/20字 [PASS]",
+        url: "小红书搜商卡位 › 封面OCR + 标题前12字 + 正文首尾词频",
+        title: "零基础跨行做运营！三创赛最佳创意奖的3个爆款选题漏洞",
+        desc: "<b>小红书运营</b>核心不是盲目日更，而是用<b>SEO搜商</b>思维先锁词再创作：封面OCR大字占30%权重，评论区埋长尾词延长笔记生命周期。",
+        sitelinks: ["封面OCR避坑", "长尾词库表", "评论区互动钩子"],
+        domTree: [
+          { tag: "OCR", text: "3:4 首图上半区大字：跨行做运营 / 3个爆款选题模板" },
+          { tag: "H1", text: "标题前 12 字强制包含主搜索词：【跨行运营】【小红书起号】" },
+          { tag: "BODY", text: "正文前 50 字复现主词 + 痛点场景词（投简历没作品集怎么办）" },
+          { tag: "TAG", text: "5个精准话题标签（2个十万级大词 + 3个精准长尾词）" },
+          { tag: "CMT", text: "置顶自评引导目标用户打字提问，补充算法语义关联词" }
+        ],
+        strategyTag: "XIAOHONGSHU SEARCH SEO",
+        keywords: [
+          { kw: "小红书运营怎么入门", intent: "Informational / 泛流量词", kd: "High", plan: "用竞赛获奖背书做差异化切入，避免与培训机构硬碰硬" },
+          { kw: "跨专业找运营工作没有作品集", intent: "Informational / 强痛点长尾", kd: "Low", plan: "精准狙击应届生/跨行人群，收藏率极高，易触发长尾搜索推荐" },
+          { kw: "小红书 3:4 封面字体排版", intent: "Commercial / 工具模板词", kd: "Medium", plan: "展示海报设计前后对比图，引导评论区领取排版参数" },
+          { kw: "AI写短剧剧本指令", intent: "Informational / 新兴风口词", kd: "Low-Mid", plan: "抢占 AIGC 工具增量词红利，高赞藏比带动账号权重" }
+        ]
+      }
+    };
+
+    function renderSeoCase(key) {
+      const data = SEO_CASES[key];
+      document.getElementById("serpPixelStatus").textContent = data.pixelStatus;
+      document.getElementById("seoStrategyTag").textContent = data.strategyTag;
+
+      document.getElementById("serpPreviewBox").innerHTML = `
+        <div class="serp-url">${data.url}</div>
+        <div class="serp-title">${data.title}</div>
+        <div class="serp-desc">${data.desc}</div>
+        <div class="serp-sitelinks">${data.sitelinks.map(s => `<span>${s}</span>`).join(" · ")}</div>
+      `;
+
+      document.getElementById("domTreeBox").innerHTML = data.domTree.map(n => `
+        <div><span class="dom-tag">[${n.tag}]</span>${n.text}</div>
+      `).join("");
+
+      document.getElementById("kwTableBody").innerHTML = data.keywords.map(row => `
+        <tr>
+          <td><strong>${row.kw}</strong></td>
+          <td><span class="intent-tag">${row.intent}</span></td>
+          <td class="mono" style="font-size:0.78rem;">${row.kd}</td>
+          <td style="color:var(--ink-2); font-size:0.82rem;">${row.plan}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".seo-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seo-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSeoCase(btn.dataset.seo);
+      });
+    });
+
+    renderSeoCase("ent");
+
+    /* ==========================================================================
+       4. 剪贴板工具
+       ========================================================================== */
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(text));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+  </script>
+</body>
+</html>
