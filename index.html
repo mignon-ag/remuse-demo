@@ -798,6 +798,42 @@
       justify-content: flex-end;
     }
 
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-end;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-value:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
     .btn-flat {
       font-family: var(--font-mono);
       font-size: 0.8rem;
@@ -1090,7 +1126,7 @@
         <!-- 本页实装的技术 SEO 指标栏 -->
         <div class="tech-seo-strip">
           <div class="tech-cell">
-            <div class="tech-code"><script type="application/ld+json"></div>
+            <div class="tech-code">&lt;script type="application/ld+json"&gt;</div>
             <div class="tech-desc">本网页已实装 Schema.org Person 与 Award 结构化数据，提升搜索引擎富媒体识别率。</div>
           </div>
           <div class="tech-cell">
@@ -1258,10 +1294,19 @@
           <span class="sec-index">AVAILABLE FOR HIRE / COLLABORATION</span>
           <h2 class="footer-big">欢迎联系测试海报、SEO 方案或短剧试稿。</h2>
         </div>
-        <div class="contact-actions">
-          <button class="btn-flat btn-flat-solid" onclick="copyText('182-7055-0869', '已复制手机号')">复制手机号</button>
-          <button class="btn-flat" onclick="copyText('18270550869@163.com', '已复制联系邮箱')">复制投递邮箱</button>
-          <a class="btn-flat" href="mailto:18270550869@163.com">发送邮件</a>
+        <div class="contact-block">
+          <div class="contact-line">
+            <span class="contact-label">EMAIL / 邮箱</span>
+            <a class="contact-value" href="mailto:18270550869@163.com">18270550869@163.com</a>
+          </div>
+          <div class="contact-line">
+            <span class="contact-label">TEL / 手机</span>
+            <a class="contact-value" href="tel:+8618270550869">182-7055-0869</a>
+          </div>
+          <div class="contact-actions">
+            <button class="btn-flat btn-flat-solid" onclick="copyText('18270550869@163.com', '已复制邮箱')">复制邮箱</button>
+            <button class="btn-flat" onclick="copyText('182-7055-0869', '已复制手机号')">复制手机号</button>
+          </div>
         </div>
       </div>
 
@@ -1310,7 +1355,7 @@
         code: "KV-02 / EXHIBITION VISUAL",
         title: "“零碳呼吸”绿色会展主视觉海报",
         spec: "3:4 · 建筑几何构图 · 三等奖作品",
-        img: "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=85",
+        img: "./assets/poster-02.jpg",
         mastTitle: "ZERO CARBON<br>GREEN EXPO",
         mastSub: "SPATIAL & GRAPHIC SYSTEM",
         grid: "Modular Architectural Grid",
@@ -1324,7 +1369,7 @@
         code: "KV-03 / DRAMA KEY ART",
         title: "《第37次静音》心理剧概念先导海报",
         spec: "3:4 · 35mm 舞台光影 · 校级一等奖",
-        img: "https://images.unsplash.com/photo-1516280440503-605bb876e6a3?auto=format&fit=crop&w=1000&q=85",
+        img: "./assets/poster-03.jpg",
         mastTitle: "37TH MUTE<br>STAGE DRAMA",
         mastSub: "1ST PRIZE ORIGINAL SCRIPT",
         grid: "Cinematic Widescreen-in-Vertical",
@@ -1338,7 +1383,7 @@
         code: "KV-04 / XHS HIGH-CTR COVER",
         title: "高点击率商业穿搭/人物时尚首图排版",
         spec: "3:4 · OCR 友好排版 · 三创赛创意方法论",
-        img: "https://images.unsplash.com/photo-1541377182189-74e4a4ea12e5?auto=format&fit=crop&w=1000&q=85",
+        img: "./assets/poster-04.jpg",
         mastTitle: "EDITORIAL<br>LOOKBOOK 26",
         mastSub: "SOCIAL MEDIA COVER SYSTEM",
         grid: "Mobile Feed Safe-Zone Grid",
