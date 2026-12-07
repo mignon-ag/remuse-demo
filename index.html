@@ -464,7 +464,7 @@
 
     .seo-workspace {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: 36px;
       align-items: start;
     }
@@ -473,6 +473,7 @@
       background: var(--white);
       border: 1px solid var(--line);
       padding: 28px;
+      min-width: 0;
     }
 
     .panel-label {
@@ -560,6 +561,14 @@
       font-size: 0.84rem;
     }
 
+    .table-scroll {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .kw-table th {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -626,7 +635,7 @@
 
     .split-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       gap: 48px;
       align-items: start;
     }
@@ -959,21 +968,122 @@
        ========================================================================== */
     @media (max-width: 1080px) {
       .poster-grid { grid-template-columns: repeat(2, 1fr); }
-      .seo-workspace, .split-grid, .hero-top, .lightbox-inner { grid-template-columns: 1fr; }
+      .seo-workspace, .split-grid, .hero-top, .lightbox-inner { grid-template-columns: minmax(0, 1fr); }
       .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
       .lightbox-img-wrap { border-right: none; border-bottom: 1px solid var(--dark-line); }
     }
 
+    /* ---------- 平板 / 窄桌面 ---------- */
+    @media (max-width: 900px) {
+      .tech-seo-strip { grid-template-columns: repeat(2, 1fr); }
+      .tech-cell:nth-child(2) { border-right: none; }
+      .tech-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .seo-tabs { margin-bottom: 24px; }
+      .seo-tab { padding: 12px 16px; font-size: 0.74rem; }
+      .section-head-dark, .section-head-light { gap: 16px; }
+    }
+
+    /* ---------- 手机 ---------- */
     @media (max-width: 720px) {
-      .container { padding: 0 20px; }
+      html, body { overflow-x: hidden; }
+      .container { padding: 0 18px; }
+
+      /* 导航：隐藏菜单，压缩品牌与 CTA，禁止副标题竖排 */
+      .header-inner { height: 56px; gap: 12px; }
       .nav { display: none; }
-      .hero-meta-strip, .tech-seo-strip { grid-template-columns: 1fr 1fr; }
-      .poster-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .brand { flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+      .brand > span:first-child { font-size: 0.9rem; }
+      .brand-code {
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 52vw;
+      }
+      .header-cta { padding: 7px 12px; font-size: 0.68rem; white-space: nowrap; flex-shrink: 0; }
+
+      /* Hero */
+      .hero-title { font-size: clamp(1.9rem, 8.6vw, 2.6rem); line-height: 1.12; }
+      .hero-title .serif-italic { font-size: 1em; }
+      .hero-kicker { font-size: 0.62rem; letter-spacing: 0.1em; }
+      .hero-meta-strip { grid-template-columns: 1fr 1fr; }
+      .meta-cell { padding: 16px 14px; border-right: 1px solid var(--line); }
+      .meta-cell:nth-child(odd) { padding-left: 0; }
+      .meta-cell:nth-child(even) { border-right: none; padding-right: 0; }
+      .meta-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .meta-val { font-size: 0.78rem; line-height: 1.5; }
+
+      /* 海报展厅 */
+      .poster-grid { grid-template-columns: 1fr; gap: 32px; }
+      .upload-bar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+      .upload-bar-text { font-size: 0.76rem; line-height: 1.6; }
+
+      /* SEO 区：面板内边距压缩，表格横向滚动不撑破布局 */
+      .seo-panel { padding: 18px 16px; }
+      .panel-label { flex-wrap: wrap; gap: 6px; font-size: 0.64rem; line-height: 1.5; }
+      .panel-label > span { white-space: normal; }
+      .serp-box { padding: 14px; }
+      .serp-url, .serp-title, .serp-desc, .serp-sitelinks { max-width: 100%; }
+      .serp-title { font-size: 1rem; line-height: 1.4; }
+      .dom-tree { padding: 14px; font-size: 0.76rem; }
+      .dom-tree > div { word-break: break-word; }
+      .table-scroll { margin: 0 -16px; padding: 0 16px; }
+      .kw-table { min-width: 620px; font-size: 0.78rem; }
+      .kw-table th, .kw-table td { padding: 10px 10px; }
+      .tech-seo-strip { grid-template-columns: 1fr; }
+      .tech-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 16px 18px; }
+      .tech-cell:last-child { border-bottom: none; }
+      .tech-code { font-size: 0.7rem; word-break: break-all; }
+
+      /* 短剧 / 小红书 */
+      .script-manuscript, .xhs-dossier { padding: 22px 18px; }
+      .manuscript-head { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 0.68rem; line-height: 1.5; }
+      .beat-row { grid-template-columns: 1fr; gap: 8px; }
+      .beat-time { font-size: 0.7rem; }
+      .beat-body { font-size: 0.86rem; line-height: 1.7; }
+      .beat-prompt { font-size: 0.68rem; word-break: break-word; }
+      .funnel-title { font-size: 1rem; line-height: 1.4; }
+      .funnel-text { font-size: 0.82rem; }
+
+      /* 履历索引 */
+      .index-table td { display: block; width: 100%; padding: 4px 0; }
+      .index-table tr { display: block; padding: 16px 0; }
+      .index-table thead { display: none; }
+      .col-year { font-size: 0.72rem; margin-bottom: 2px; }
+      .col-award { font-size: 0.94rem; line-height: 1.4; }
+      .col-desc { font-size: 0.82rem; line-height: 1.65; margin-top: 4px; }
+      .col-distinction { text-align: left; color: var(--accent); font-size: 0.74rem; white-space: normal; margin-top: 6px; }
+
+      /* 页脚 */
+      .footer { padding: 44px 0 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; align-items: start; }
+      .footer-big { font-size: clamp(1.6rem, 7.4vw, 2.1rem); line-height: 1.25; }
+      .contact-block { align-items: flex-start; }
+      .contact-line { align-items: flex-start; }
+      .contact-value { font-size: 0.98rem; word-break: break-all; }
       .contact-actions { justify-content: flex-start; }
-      .index-table td { display: block; width: 100%; padding: 6px 0; }
-      .index-table tr { display: block; padding: 14px 0; }
-      .col-distinction { text-align: left; color: var(--accent); }
+      .btn-flat { padding: 10px 16px; font-size: 0.74rem; }
+      .footer-bottom { flex-direction: column; gap: 6px; font-size: 0.66rem; line-height: 1.6; }
+
+      /* Lightbox */
+      .lightbox-inner { max-height: 92vh; overflow-y: auto; }
+      .lightbox-close { font-size: 0.68rem; padding: 8px 12px; }
+    }
+
+    /* ---------- 超窄屏 ---------- */
+    @media (max-width: 380px) {
+      .container { padding: 0 14px; }
+      .hero-title { font-size: 1.75rem; }
+      .brand-code { max-width: 44vw; }
+      .meta-cell { padding: 14px 10px; }
+      .script-manuscript, .xhs-dossier { padding: 18px 14px; }
+    }
+
+    /* ---------- 触屏优化 ---------- */
+    @media (hover: none) {
+      .poster-frame img { transform: none !important; }
+      .index-table tr:hover { background: transparent; }
     }
   </style>
 </head>
@@ -1107,19 +1217,21 @@
               <span>SEARCH INTENT KEYWORD MATRIX (搜索意图漏斗表)</span>
               <span id="seoStrategyTag">TOFU → MOFU → BOFU</span>
             </div>
-            <table class="kw-table">
-              <thead>
-                <tr>
-                  <th>核心/长尾词根</th>
-                  <th>搜索意图</th>
-                  <th>竞争度</th>
-                  <th>着陆页与转化策略</th>
-                </tr>
-              </thead>
-              <tbody id="kwTableBody">
-                <!-- JS 动态更新 -->
-              </tbody>
-            </table>
+            <div class="table-scroll">
+              <table class="kw-table">
+                <thead>
+                  <tr>
+                    <th>核心/长尾词根</th>
+                    <th>搜索意图</th>
+                    <th>竞争度</th>
+                    <th>着陆页与转化策略</th>
+                  </tr>
+                </thead>
+                <tbody id="kwTableBody">
+                  <!-- JS 动态更新 -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
