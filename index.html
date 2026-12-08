@@ -311,16 +311,18 @@
 
     /* 瀑布流画廊：保留作品原始比例，绝不裁切画面 */
     .poster-grid {
-      columns: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       column-gap: 26px;
+      row-gap: 26px;
+      grid-auto-rows: 8px;
+      align-items: start;
     }
 
     .poster-item {
       display: block;
-      break-inside: avoid;
-      -webkit-column-break-inside: avoid;
-      page-break-inside: avoid;
-      margin-bottom: 26px;
+      margin-bottom: 0;
+      grid-row-end: span 40;
     }
 
     .poster-frame {
@@ -387,6 +389,137 @@
       letter-spacing: 0.1em;
       color: var(--dark-muted);
       text-transform: uppercase;
+    }
+
+    /* ===== MOTION / AI VIDEO 动态影像 ===== */
+    .motion-band {
+      margin-top: 88px;
+      padding-top: 60px;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .motion-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .motion-h3 {
+      font-size: clamp(1.45rem, 2.3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .motion-desc {
+      max-width: 440px;
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--dark-muted);
+    }
+
+    .motion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .motion-player {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 5 / 3;
+      background: #000;
+      border: 1px solid var(--dark-line);
+      overflow: hidden;
+    }
+
+    .motion-player video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .motion-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border: 0;
+      background: rgba(6, 6, 8, 0.34);
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.35s ease, background 0.35s ease;
+    }
+
+    .motion-play:hover { background: rgba(6, 6, 8, 0.5); }
+
+    .motion-play.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .motion-play-icon {
+      width: 0;
+      height: 0;
+      border-left: 15px solid #fff;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
+    }
+
+    .motion-play-text {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+    }
+
+    .motion-cap {
+      position: absolute;
+      left: 14px;
+      top: 12px;
+      font-size: 0.66rem;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .motion-player.is-playing .motion-cap { opacity: 0; }
+
+    .motion-specs {
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--dark-line);
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .spec-row span {
+      flex: 0 0 auto;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--dark-muted);
+    }
+
+    .spec-row b {
+      font-weight: 500;
+      text-align: right;
+      color: var(--dark-ink);
     }
 
     /* 悬停遮罩：编号 + VIEW */
@@ -1059,8 +1192,10 @@
        9. 响应式适配 (Responsive)
        ========================================================================== */
     @media (max-width: 1080px) {
-      .poster-grid { columns: 3; column-gap: 22px; }
+      .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; row-gap: 22px; }
       .seo-workspace, .split-grid, .hero-top, .lightbox-inner { grid-template-columns: minmax(0, 1fr); }
+      .motion-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .motion-desc { max-width: 100%; }
       .hero-side { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
       .lightbox-img-wrap { border-right: none; border-bottom: 1px solid var(--dark-line); }
     }
@@ -1107,13 +1242,22 @@
       .meta-val { font-size: 0.78rem; line-height: 1.5; }
 
       /* 海报展厅 */
-      .poster-grid { columns: 2; column-gap: 16px; }
-      .poster-item { margin-bottom: 16px; }
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 16px; }
+      .poster-item { margin-bottom: 0; }
       .gallery-filters { gap: 8px; margin-bottom: 24px; padding-bottom: 16px; }
       .filter-btn { padding: 8px 12px; font-size: 0.68rem; }
       .gallery-count { margin-top: 22px; font-size: 0.62rem; letter-spacing: 0.06em; }
       .upload-bar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
       .upload-bar-text { font-size: 0.76rem; line-height: 1.6; }
+
+      /* 动态影像 */
+      .motion-band { margin-top: 56px; padding-top: 40px; }
+      .motion-head { gap: 14px; margin-bottom: 24px; }
+      .motion-h3 { font-size: 1.35rem; }
+      .motion-desc { font-size: 0.82rem; line-height: 1.75; }
+      .motion-play-text { font-size: 0.68rem; }
+      .spec-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 0; }
+      .spec-row b { text-align: left; font-size: 0.82rem; }
 
       /* SEO 区：面板内边距压缩，表格横向滚动不撑破布局 */
       .seo-panel { padding: 18px 16px; }
@@ -1264,6 +1408,43 @@
         </div>
 
         <div class="gallery-count mono" id="galleryCount"></div>
+
+        <!-- MOTION / AI VIDEO 动态影像 -->
+        <div class="motion-band">
+          <div class="motion-head">
+            <div>
+              <span class="sec-index">MOTION / AI VIDEO</span>
+              <h3 class="motion-h3">动态影像：从单帧美术到运镜与分镜</h3>
+            </div>
+            <p class="motion-desc">
+              静态图解决“这一刻好看”，动态影像要解决“下一秒还好看”。基于 ComfyUI 出图 + 关键帧插值 + 运镜控制，把画面资产延展为可投放的短视频素材，兼顾首帧吸引力与全片节奏。
+            </p>
+          </div>
+
+          <div class="motion-grid">
+            <figure class="motion-player">
+              <video id="aiVideo" poster="./assets/motion/ai-video-01-poster.jpg" preload="none" playsinline controls
+                     aria-label="AI 生成国风电影感人像短片">
+                <source src="./assets/motion/ai-video-01.mp4" type="video/mp4" />
+                你的浏览器不支持 video 标签。
+              </video>
+              <button class="motion-play" id="motionPlay" type="button" aria-label="播放短片">
+                <span class="motion-play-icon" aria-hidden="true"></span>
+                <span class="motion-play-text mono">PLAY / 5.2s</span>
+              </button>
+              <figcaption class="motion-cap mono">MV-01 — CINEMATIC CHARACTER FILM</figcaption>
+            </figure>
+
+            <div class="motion-specs">
+              <div class="spec-row"><span>PROJECT</span><b>星海琴音 · 国风电影感人像短片</b></div>
+              <div class="spec-row"><span>DURATION</span><b>00:05.2</b></div>
+              <div class="spec-row"><span>RESOLUTION</span><b>1280 × 768 / 5:3</b></div>
+              <div class="spec-row"><span>PIPELINE</span><b>ComfyUI 出图 → 关键帧插值 → 运镜</b></div>
+              <div class="spec-row"><span>CONSISTENCY</span><b>人物面部与服饰材质跨帧锁定</b></div>
+              <div class="spec-row"><span>USE CASE</span><b>品牌短片、社媒视频号与信息流素材</b></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1615,7 +1796,12 @@
         img:"./assets/works/concept/14-concept-psychum.jpg",
         grid:"Centered Key Art Grid", typography:"Didone Serif 主标题 + 英文副标",
         lighting:"朱红纯色背景配高光水花折射，金属盔甲冷光与暖背景形成互补对比。",
-        purpose:"游戏角色主视觉、IP 宣发 KV 及周边视觉延展。" }
+        purpose:"游戏角色主视觉、IP 宣发 KV 及周边视觉延展。" },
+      { cat:"concept", code:"CC-05 / AIGC CONCEPT ART", title:"星海琴音 · 4K 宽幅概念创作", spec:"16:9 · 4K 原生 · 星海逆光", feature:true,
+        img:"./assets/works/concept/15-concept-violin.jpg",
+        grid:"Cinematic Widescreen Composition", typography:"无字视觉 / 纯画面",
+        lighting:"星空冷调环境光配海面落日逆光，琴身金属反光与发丝边缘光分层刻画，4K 原生输出保留细节。",
+        purpose:"AIGC 概念视觉、影视/游戏场景提案及横版宽幅物料。" }
     ];
 
     const CATS = [
@@ -1648,7 +1834,7 @@
         return `
         <article class="poster-item${p.feature?' is-feature':''}">
           <div class="poster-frame" onclick="openLightbox(${idx})">
-            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <img src="${p.img}" alt="${p.title}" decoding="async" />
             <div class="poster-hover">
               <span class="poster-hover-code">${p.code}</span>
               <span class="poster-hover-view">VIEW ↗</span>
@@ -1663,7 +1849,37 @@
         </article>`;
       }).join("");
       galleryCount.textContent = `SHOWING ${String(list.length).padStart(2,'0')} / ${String(WORKS.length).padStart(2,'0')} WORKS — CLICK TO INSPECT SPECS`;
+      layoutGallery();
     }
+
+    /* 紧密瀑布流：按图片真实比例计算网格行跨度，避免多列布局中间留洞 */
+    const ROW_H = 8;
+    let rowGap = 26;
+
+    function layoutGallery() {
+      if (!posterGrid) return;
+      rowGap = parseFloat(getComputedStyle(posterGrid).rowGap) || 26;
+      posterGrid.querySelectorAll(".poster-item").forEach((item) => {
+        const img = item.querySelector("img");
+        const w = item.clientWidth;
+        if (!w) return;
+        const ratio = (img && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1.35;
+        const meta = item.querySelector(".poster-meta");
+        const metaH = meta ? meta.offsetHeight : 0;
+        const total = Math.round(w * ratio) + metaH + 2;
+        item.style.gridRowEnd = "span " + Math.max(1, Math.ceil((total + rowGap) / (ROW_H + rowGap)));
+      });
+    }
+
+    posterGrid.addEventListener("load", (e) => {
+      if (e.target.tagName === "IMG") layoutGallery();
+    }, true);
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(layoutGallery, 150);
+    });
 
     galleryFilters.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
@@ -1675,6 +1891,32 @@
 
     renderFilters();
     renderPosters();
+
+    /* ==========================================================================
+       1.5 动态影像播放控制
+       ========================================================================== */
+    (function initMotion() {
+      const video = document.getElementById("aiVideo");
+      const playBtn = document.getElementById("motionPlay");
+      if (!video || !playBtn) return;
+      const player = video.closest(".motion-player");
+
+      playBtn.addEventListener("click", () => {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      });
+
+      video.addEventListener("play", () => {
+        playBtn.classList.add("is-hidden");
+        if (player) player.classList.add("is-playing");
+      });
+
+      video.addEventListener("ended", () => {
+        video.currentTime = 0;
+        playBtn.classList.remove("is-hidden");
+        if (player) player.classList.remove("is-playing");
+      });
+    })();
 
     /* ==========================================================================
        2. Lightbox 精看弹窗
